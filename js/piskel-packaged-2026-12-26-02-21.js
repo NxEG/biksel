@@ -14861,6 +14861,40 @@ zlib.js 2012 - imaya [ https://github.com/imaya/zlib.js ] The MIT License
 			setTimeout(apply, 3500);
 			window.addEventListener("resize", schedule);
 		})();
+		(function panelsOverlay() {
+			function build() {
+				if (document.getElementById("bk-panels-btn")) return;
+				var btn = document.createElement("button");
+				btn.id = "bk-panels-btn";
+				btn.type = "button";
+				btn.textContent = "اللوحات";
+				btn.addEventListener("click", function() {
+					document.body.classList.toggle("bk-panels-open");
+				});
+				var close = document.createElement("button");
+				close.id = "bk-panels-close";
+				close.type = "button";
+				close.textContent = "✕";
+				close.setAttribute("aria-label", "إغلاق اللوحات");
+				close.style.cssText = "position:fixed;top:50px;left:8px;z-index:1402;display:none;font-size:14px;line-height:1;color:#ffcc00;background:rgba(13,13,13,.9);border:1px solid #444;border-radius:4px;padding:6px 9px;cursor:pointer";
+				close.addEventListener("click", function() {
+					document.body.classList.remove("bk-panels-open");
+				});
+				document.body.appendChild(btn);
+				document.body.appendChild(close);
+				var sync = function() {
+					close.style.display = document.body.classList.contains("bk-panels-open") ? "block" : "none";
+				};
+				new MutationObserver(sync).observe(document.body, {
+					attributes: true,
+					attributeFilter: ["class"]
+				});
+				document.addEventListener("keydown", function(e) {
+					if (e.key === "Escape") document.body.classList.remove("bk-panels-open");
+				});
+			}
+			setTimeout(build, 1200);
+		})();
 		setTimeout(fixDefaultName, 1500);
 		setTimeout(fixDefaultName, 4e3);
 		if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
@@ -27639,4 +27673,4 @@ getTargetFrames(useAllLayers, useAllFrames) {
 })();
 
 //# sourceMappingURL=_app.js.map
-//# sourceMappingURL=piskel-packaged-2026-12-26-02-12.js.map
+//# sourceMappingURL=piskel-packaged-2026-12-26-02-21.js.map
