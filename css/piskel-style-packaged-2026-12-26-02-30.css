@@ -4897,3 +4897,7 @@ html[dir="rtl"] #drawing-canvas-container canvas.drawing-canvas,
 html[dir="rtl"] #drawing-canvas-container canvas.layers-canvas {
   pointer-events: auto;
 }
+
+/* تباين: «إطار جديد» كان ٤٫٤٩ و«مفيش ألوان فى البالِت» ٤٫٢٧ — لازم ٤٫٥ */
+html[dir="rtl"] .add-frame-action { color: #929292 !important; }
+html[dir="rtl"] .palettes-list-no-colors { color: #a6a6a6 !important; }
