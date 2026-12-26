@@ -1,7 +1,7 @@
 # BUILD — بصمة البناء (كل ملف لوحده)
 zip: biksel.zip
-zip_sha256: dfaf4a6b0d52a3044f6c1c791bb29ffe2a48a9fd597c0e222d7e76ce03576406
-zip_bytes: 1495142
+zip_sha256: 2f114016465bd31c61eca07babd30178cb37b0376c38fb4e1227312f9bf38d8c
+zip_bytes: 1495594
 fetch_calls_app_code: 10
 fetch_calls_service_worker: 0  (same-origin cache only)
 external_urls_in_code: 103
@@ -10,7 +10,7 @@ zip_deterministic: yes  (sorted entries, fixed 1980-01-01 timestamps, deflate 9)
 ## هاش كل ملف جوّه الزيب
 LICENSE                cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
 NOTICE                 379dd95166c5ccada334d13d7133574d03b1400e56d7da3cce0aca5022b2a80b
-README.md              32ed8fd2e51fcca87a0f30791dad2fc28bdf1a2f666ed8964d1eec36da5218ae
+README.md              84a94bb6651f19f233686b2ba3c78091a677a755397300e6ea06081d3bfe7543
 css/fonts/icomoon.eot  0935e10540bba53d0b2c676587c64c4ff5d4e9da39edb87bcfb0f3df8dbbf563
 css/fonts/icomoon.svg  aa673505c0011c1097faa57a738614eebe359bf0f1885a256e7ad2ffeaad1491
 css/fonts/icomoon.ttf  72bf869c447e4fb49f3de89a23ec7ad4c8522c9c7a6b01c1d282762cde18cf29
