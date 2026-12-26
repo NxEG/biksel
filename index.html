@@ -68,7 +68,7 @@
 <div data-test-id="app-header" class="fake-piskelapp-header">
   <a
     href="index.html"
-    target="_blank"
+    target="_self"
     class="new-piskel-desktop button button-primary"
     title="Create a new sprite"
     rel="tooltip"
@@ -583,7 +583,7 @@
     </style>
     <body>
       <div id="image-wrapper">
-        <img src="{{src}}" alt="الصورة المصدَّرة كـdata-uri">
+        <img src="data:," alt="الصورة المصدَّرة كـdata-uri">
       </div>
       <div id="bottom-wrapper">
         <textarea spellcheck="false" onclick="this.select()">{{src}}</textarea>
@@ -1589,9 +1589,9 @@
     /**
      * This file is compiled to JavaScript and inlined into index.html via
      * @@include('piskel-boot.ts'). During build, the html-include vite plugin
-     * replaces -2026-12-26-03-09 with the build timestamp (e.g. '-2026-04-05-12-19').
+     * replaces -2026-12-26-03-13 with the build timestamp (e.g. '-2026-04-05-12-19').
      */
-    const version = "-2026-12-26-03-09";
+    const version = "-2026-12-26-03-13";
     if (!window.piskelReadyCallbacks) {
         window.piskelReadyCallbacks = [];
     }
