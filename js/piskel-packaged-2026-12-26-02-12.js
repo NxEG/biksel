@@ -14834,49 +14834,32 @@ zlib.js 2012 - imaya [ https://github.com/imaya/zlib.js ] The MIT License
 				if (cur === "New Piskel" && pc.setPiskelName) pc.setPiskelName(MAP["New Piskel"] || cur);
 			} catch (e) {}
 		}
-		(function touchBridge() {
-			if (!("ontouchstart" in window)) return;
-			var active = false;
-			function insideCanvas(x, y) {
-				var el = document.elementFromPoint(x, y);
-				return !!(el && el.closest && el.closest("#drawing-canvas-container"));
+		(function fitCanvasToWidth() {
+			var timer = null;
+			function apply() {
+				try {
+					if (window.innerWidth > 900) return;
+					var app = window.pskl && window.pskl.app;
+					if (!app || !app.drawingController || !app.piskelController) return;
+					var dc = app.drawingController;
+					var cr = dc.compositeRenderer;
+					var host = document.querySelector("#drawing-canvas-container");
+					if (!cr || !host) return;
+					var sprite = app.piskelController.getWidth ? app.piskelController.getWidth() : 32;
+					var side = Math.max(64, Math.floor(host.clientWidth));
+					host.style.height = side + "px";
+					cr.setDisplaySize(side, side);
+					cr.setZoom(Math.max(1, Math.floor(side / (sprite || 32))));
+					if (dc.render) dc.render();
+				} catch (e) {}
 			}
-			function fire(type, t, target) {
-				var el = target || document.elementFromPoint(t.clientX, t.clientY) || document.body;
-				var ev = new MouseEvent(type, {
-					bubbles: true,
-					cancelable: true,
-					view: window,
-					clientX: t.clientX,
-					clientY: t.clientY,
-					screenX: t.screenX || t.clientX,
-					screenY: t.screenY || t.clientY,
-					button: 0,
-					buttons: type === "mouseup" ? 0 : 1
-				});
-				el.dispatchEvent(ev);
+			function schedule() {
+				clearTimeout(timer);
+				timer = setTimeout(apply, 150);
 			}
-			document.addEventListener("touchstart", function(e) {
-				var t = e.touches[0];
-				if (!t || !insideCanvas(t.clientX, t.clientY)) return;
-				e.preventDefault();
-				active = true;
-				fire("mousedown", t);
-			}, { passive: false });
-			document.addEventListener("touchmove", function(e) {
-				if (!active) return;
-				var t = e.touches[0];
-				if (!t) return;
-				e.preventDefault();
-				fire("mousemove", t);
-			}, { passive: false });
-			document.addEventListener("touchend", function(e) {
-				if (!active) return;
-				active = false;
-				e.preventDefault();
-				var t = e.changedTouches && e.changedTouches[0];
-				if (t) fire("mouseup", t);
-			}, { passive: false });
+			setTimeout(apply, 1800);
+			setTimeout(apply, 3500);
+			window.addEventListener("resize", schedule);
 		})();
 		setTimeout(fixDefaultName, 1500);
 		setTimeout(fixDefaultName, 4e3);
@@ -27656,4 +27639,4 @@ getTargetFrames(useAllLayers, useAllFrames) {
 })();
 
 //# sourceMappingURL=_app.js.map
-//# sourceMappingURL=piskel-packaged-2026-12-26-02-00.js.map
+//# sourceMappingURL=piskel-packaged-2026-12-26-02-12.js.map

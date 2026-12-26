@@ -4827,3 +4827,42 @@ html[dir="rtl"] #biksel-legal a {
   border-radius: 4px;
 }
 html[dir="rtl"] #biksel-legal a:hover { background: #222; }
+
+/* ── موبايل (<900px): مفيش تمرير أفقى. الكانفس نفسه بيتظبط بالـzoom من الجافاسكريبت
+   (CanvasRenderer.setZoom) — مش بالـCSS، لأن piskel بيحسب مقاسه بنفسه. ── */
+@media (max-width: 900px) {
+  html[dir="rtl"] .main-wrapper { width: 100vw !important; overflow-x: hidden !important; }
+  html[dir="rtl"] .column-wrapper { left: 44px !important; right: 44px !important; min-width: 0 !important; }
+  html[dir="rtl"] .left-sticky-section.sticky-section { max-width: 44px !important; }
+  html[dir="rtl"] .left-column { width: 76px !important; flex: 0 0 76px !important; padding-right: 4px !important; }
+  html[dir="rtl"] .left-column .frames-list,
+  html[dir="rtl"] .left-column .frame-preview { width: 70px !important; }
+  html[dir="rtl"] .main-column { flex: 1 1 auto !important; min-width: 0 !important; }
+  html[dir="rtl"] #drawing-canvas-container,
+  html[dir="rtl"] #drawing-canvas-container canvas { touch-action: none; }
+}
+
+/* ── إصلاح الرسم على الموبايل (٣ حاجات):
+   ١) حاوية الكانفس عرضها ١٢px جوه عمود مرن ⇒ piskel بيحسب الإحداثى بالنسبة لها فيطلع بره النطاق.
+   ٢) الكانفس ٣٠٠×٧٩٤ مش مربع (الارتفاع من العمود).
+   ٣) الطبقات الزخرفية فوق كانفس الرسم شايلة الأحداث (z=11, pointer-events:auto). ── */
+html[dir="rtl"] #drawing-canvas-container {
+  width: 100% !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+/* على الموبايل: لوحة الطبقات/التحويل/البالِت (٢١٠px) بتبلع عرض الكانفس كله.
+   بنخفيها تحت ٩٠٠px — الكانفس أولوية، واللوحات تتحول overlay فى جولة تانية. */
+@media (max-width: 900px) {
+  html[dir="rtl"] .right-column { display: none !important; }
+}
+html[dir="rtl"] #drawing-canvas-container canvas.canvas-overlay,
+html[dir="rtl"] #drawing-canvas-container canvas.onion-skin-canvas,
+html[dir="rtl"] #drawing-canvas-container canvas.layers-above-canvas,
+html[dir="rtl"] #drawing-canvas-container canvas.layers-below-canvas {
+  pointer-events: none !important;
+}
+html[dir="rtl"] #drawing-canvas-container canvas.drawing-canvas,
+html[dir="rtl"] #drawing-canvas-container canvas.layers-canvas {
+  pointer-events: auto;
+}
