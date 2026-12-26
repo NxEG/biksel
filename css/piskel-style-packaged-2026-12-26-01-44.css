@@ -4747,3 +4747,18 @@ html[dir="rtl"] input[type="number"] { direction: ltr; }
 html[dir="rtl"] .tooltip-container, html[dir="rtl"] .tooltip-inner { text-align: right; }
 /* درج الأدوات الإضافية بيظهر فاضى فى piskel الأصلى (مقاس على نسخة نظيفة) — نخفيه */
 #drawer-container:not(:has(*)) { display: none !important; }
+
+/* ── التخطيط يفضل LTR زى piskel الأصلى (محرر رسم: الأدوات شمال والكانفس فى النص)
+   الـdir="rtl" على <html> بيقلب الفليكس فيرمى الكانفس بره الشاشة على الموبايل،
+   فبنرجّع اتجاه التخطيط بس، والنصوص والواجهة تفضل عربى RTL. ── */
+.main-wrapper, .column-wrapper { direction: ltr; }
+html[dir="rtl"] .column-wrapper > * { direction: rtl; }
+html[dir="rtl"] .main-column { direction: ltr; }
+
+/* شاشات ضيقة: من غير ما نعكس التخطيط، بنضيّق الهوامش الجانبية ونسيب مساحة الرسم
+   تتسحب أفقيًا بدل ما تطلع بره الشاشة */
+@media (max-width: 900px) {
+  .main-wrapper { overflow-x: auto; overflow-y: hidden; }
+  .column-wrapper { left: 66px; right: 46px; min-width: 640px; }
+  .left-sticky-section.sticky-section { max-width: 66px; }
+}

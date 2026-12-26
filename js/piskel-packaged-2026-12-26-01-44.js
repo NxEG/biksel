@@ -14659,14 +14659,56 @@ zlib.js 2012 - imaya [ https://github.com/imaya/zlib.js ] The MIT License
 			"Load a": "حمّل",
 			"saved in this Browser": "محفوظة فى المتصفح ده",
 			"file from your computer": "من جهازك",
-			"Supports": "بيدعم"
+			"Supports": "بيدعم",
+			"Save as piskel": "احفظ كملف .piskel",
+			"Save in Browser": "احفظ فى المتصفح",
+			"Save as new": "احفظ باسم جديد",
+			"Open": "افتح",
+			"Cancel": "إلغاء",
+			"Confirm": "تأكيد",
+			"Delete": "حذف",
+			"Rename": "تغيير الاسم",
+			"Load": "تحميل",
+			"Save as .piskel": "احفظ كملف .piskel",
+			"Scale": "المقاس",
+			"Resolution": "الدقة",
+			"Others": "غير كده",
+			"Convert your sprite to an animated GIF.": "حوّل رسمتك لـGIF متحرك.",
+			"Loop repeatedly": "تكرار مستمر",
+			"Download": "تنزيل",
+			"Download as an animated GIF.": "تنزيل كـGIF متحرك.",
+			"Convert your sprite to a PNG image.": "حوّل رسمتك لصورة PNG.",
+			"Download as a PNG image.": "تنزيل كصورة PNG.",
+			"Convert your sprite to a spritesheet.": "حوّل رسمتك لشريط إطارات.",
+			"Download as a spritesheet.": "تنزيل كشريط إطارات.",
+			"Export": "تصدير",
+			"1 or more (no decimals)": "رقم صحيح أكبر من صفر",
+			"Too many colors: can not preserve original colors or transparency.": "ألوان كتير: مش هيقدر يحافظ على الألوان الأصلية أو الشفافية.",
+			"Export your animation as a PNG spritesheet containing all frames.": "صدّر الحركة كشريط إطارات PNG فيه كل الفريمات.",
+			"Spritesheet layout options:": "خيارات ترتيب الشريط:",
+			"Columns": "أعمدة",
+			"Rows": "صفوف",
+			"Spritesheet file export:": "تصدير الشريط كملف:",
+			"Spritesheet data-uri export:": "تصدير الشريط كـdata-uri:",
+			"Open the spritesheet as a data-uri": "افتح الشريط كـdata-uri",
+			"PixiJS Movie export:": "تصدير فيلم PixiJS:",
+			"Inline spritesheet as data-uri": "الشريط مضمّن كـdata-uri",
+			"Spritesheet with JSON metadata": "الشريط مع بيانات JSON",
+			"Selected frame export:": "تصدير الفريم المحدد:",
+			"Single frame as a PNG file": "فريم واحد كملف PNG",
+			"ZIP archive containing one PNG for each frame. File names will start with the prefix below.": "ملف ZIP فيه صورة PNG لكل فريم. أسماء الملفات هتبدأ بالبادئة اللى تحت.",
+			"Prefix": "بادئة",
+			"Split by layers": "تقسيم حسب الطبقات",
+			"Index by layer names": "ترقيم بأسماء الطبقات",
+			"Download ZIP": "تنزيل ZIP"
 		};
 		var ATTRS = [
 			"title",
 			"placeholder",
 			"aria-label",
 			"alt",
-			"data-original-title"
+			"data-original-title",
+			"value"
 		];
 		var SKIP_TAGS = {
 			SCRIPT: 1,
@@ -14681,6 +14723,16 @@ zlib.js 2012 - imaya [ https://github.com/imaya/zlib.js ] The MIT License
 		function lookup(raw) {
 			if (!raw) return null;
 			var t = raw.replace(/\s+/g, " ").trim();
+			if (!t) return null;
+			var star = "";
+			if (/\s\*$/.test(t)) {
+				star = " *";
+				t = t.replace(/\s\*$/, "");
+			}
+			var hit = lookupExact(t);
+			return hit === null ? null : hit + star;
+		}
+		function lookupExact(t) {
 			if (!t) return null;
 			if (Object.prototype.hasOwnProperty.call(MAP, t)) return MAP[t];
 			var l = t.toLowerCase();
@@ -14707,6 +14759,10 @@ zlib.js 2012 - imaya [ https://github.com/imaya/zlib.js ] The MIT License
 			}
 		}
 		function trAttrs(el) {
+			if (el.tagName === "INPUT" && el.type !== "file" && el.type !== "hidden") {
+				var vv = lookup(el.value);
+				if (vv !== null) el.value = vv;
+			}
 			for (var i = 0; i < ATTRS.length; i++) {
 				var a = ATTRS[i];
 				if (!el.hasAttribute || !el.hasAttribute(a)) continue;
@@ -14764,6 +14820,16 @@ zlib.js 2012 - imaya [ https://github.com/imaya/zlib.js ] The MIT License
 				walk(document.body);
 			}
 		};
+		function fixDefaultName() {
+			try {
+				var pc = window.pskl && window.pskl.app && window.pskl.app.piskelController;
+				if (!pc) return;
+				var cur = pc.getPiskelName ? pc.getPiskelName() : "";
+				if (cur === "New Piskel" && pc.setPiskelName) pc.setPiskelName(MAP["New Piskel"] || cur);
+			} catch (e) {}
+		}
+		setTimeout(fixDefaultName, 1500);
+		setTimeout(fixDefaultName, 4e3);
 		if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
 		else start();
 	})();
@@ -21252,6 +21318,12 @@ getTargetFrames(useAllLayers, useAllFrames) {
 			});
 		},
 		downloadAsFile(content, filename) {
+			const extMatch = filename.match(/\.[A-Za-z0-9]+$/);
+			const ext = extMatch ? extMatch[0] : "";
+			let base = ext ? filename.slice(0, filename.length - ext.length) : filename;
+			base = base.replace(/[^A-Za-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "");
+			if (!base) base = "biksel";
+			filename = base + ext;
 			const downloadLink = document.createElement("a");
 			const url = window.URL.createObjectURL(content);
 			downloadLink.setAttribute("href", url);
@@ -27359,7 +27431,7 @@ getTargetFrames(useAllLayers, useAllFrames) {
 		shortcutService.init();
 		const size = DefaultSizeController.getDefaultSize();
 		const fps = Constants.DEFAULT.FPS;
-		const descriptor = new Descriptor("New Piskel", "");
+		const descriptor = new Descriptor("رسمة جديدة", "");
 		const piskel = new Piskel(size.width, size.height, fps, descriptor);
 		const layer = new Layer("Layer 1");
 		const frame = new Frame(size.width, size.height);
@@ -27527,4 +27599,4 @@ getTargetFrames(useAllLayers, useAllFrames) {
 })();
 
 //# sourceMappingURL=_app.js.map
-//# sourceMappingURL=piskel-packaged-2026-12-26-01-33.js.map
+//# sourceMappingURL=piskel-packaged-2026-12-26-01-44.js.map
