@@ -14612,7 +14612,7 @@ zlib.js 2012 - imaya [ https://github.com/imaya/zlib.js ] The MIT License
 			"Transform": "تحويل",
 			"Palettes": "البالِتات",
 			"12 FPS": "١٢ إطار/ث",
-			"Keyboard shortcuts": "اختصارات لوحة المفاتيح",
+			"Keyboard shortcuts": "اختصارات الكيبورد",
 			"FPS": "إطار/ث",
 			"SETTINGS": "الإعدادات",
 			"Misc": "متنوعة",
@@ -14626,12 +14626,12 @@ zlib.js 2012 - imaya [ https://github.com/imaya/zlib.js ] The MIT License
 			"Title :": "العنوان:",
 			"Description :": "الوصف:",
 			"SAVE OFFLINE AS FILE": "حفظ كملف على جهازك",
-			"Your sprite will be downloaded as a .piskel file.": "الرسمة هتتنزّل كملف .piskel.",
+			"Your sprite will be downloaded as a .piskel file.": "رسمتك هتتنزّل كملف .piskel.",
 			"SAVE OFFLINE IN BROWSER": "حفظ داخل المتصفح",
-			"Your piskel will be saved locally and will only be accessible from this browser.": "الرسمة هتتحفظ محليًا وهتكون متاحة من المتصفح ده بس.",
+			"Your piskel will be saved locally and will only be accessible from this browser.": "رسمتك هتتحفظ على الجهاز وهتكون متاحة من المتصفح ده بس.",
 			"LOAD FROM BROWSER": "تحميل من المتصفح",
 			"Load a local piskel saved in this Browser": "حمّل رسمة محفوظة فى المتصفح ده",
-			"Browse local saves": "اختار من المحفوظات المحلية",
+			"Browse local saves": "الرسومات المحفوظة",
 			"LOAD .PISKEL FILE": "تحميل ملف .piskel",
 			"Load a .piskel file from your computer": "حمّل ملف .piskel من جهازك",
 			"Browse .piskel files": "اختار ملف .piskel",
@@ -14639,8 +14639,8 @@ zlib.js 2012 - imaya [ https://github.com/imaya/zlib.js ] The MIT License
 			"Supports PNG, JPG, BMP, Animated GIF": "بيدعم PNG وJPG وBMP وGIF متحرك",
 			"Browse images": "اختار صورة",
 			"RECOVER RECENT SESSIONS": "استرجاع الجلسات الأخيرة",
-			"Browse backups of previous sessions.": "اختار نسخة من جلسة سابقة.",
-			"Browse backups": "اختار نسخة احتياطية",
+			"Browse backups of previous sessions.": "نسخ احتياطية من جلسات سابقة.",
+			"Browse backups": "النسخ الاحتياطية",
 			"Browse": "اختار",
 			"Settings": "الإعدادات",
 			"Sprite information": "بيانات الرسمة",
@@ -14649,24 +14649,24 @@ zlib.js 2012 - imaya [ https://github.com/imaya/zlib.js ] The MIT License
 			"Load from browser": "تحميل من المتصفح",
 			"Load .piskel file": "تحميل ملف .piskel",
 			"Import from picture": "استيراد من صورة",
-			"Recover recent sessions": "استرجاع الجلسات الأخيرة",
+			"Recover recent sessions": "رجّع الجلسات الأخيرة",
 			"Load a ": "حمّل ",
-			"local piskel": "رسمة محلية",
+			"local piskel": "رسمة محفوظة",
 			" saved in this Browser": " محفوظة فى المتصفح ده",
 			" file from your computer": " من جهازك",
 			"Supports ": "بيدعم ",
-			"PNG, JPG, BMP, Animated GIF": "PNG وJPG وBMP وGIF متحرك",
+			"PNG, JPG, BMP, Animated GIF": "PNG · JPG · BMP · GIF متحرك",
 			"Load a": "حمّل",
-			"saved in this Browser": "محفوظة فى المتصفح ده",
-			"file from your computer": "من جهازك",
+			"saved in this Browser": "محفوظة فى المتصفح",
+			"file from your computer": "ملف من جهازك",
 			"Supports": "بيدعم",
 			"Save as piskel": "احفظ كملف .piskel",
 			"Save in Browser": "احفظ فى المتصفح",
-			"Save as new": "احفظ باسم جديد",
+			"Save as new": "حفظ كنسخة جديدة",
 			"Open": "افتح",
 			"Cancel": "إلغاء",
 			"Confirm": "تأكيد",
-			"Delete": "حذف",
+			"Delete": "مسح",
 			"Rename": "تغيير الاسم",
 			"Load": "تحميل",
 			"Save as .piskel": "احفظ كملف .piskel",
@@ -14684,7 +14684,7 @@ zlib.js 2012 - imaya [ https://github.com/imaya/zlib.js ] The MIT License
 			"Export": "تصدير",
 			"1 or more (no decimals)": "رقم صحيح",
 			"Too many colors: can not preserve original colors or transparency.": "ألوان كتير: مش هيقدر يحافظ على الشفافية.",
-			"Export your animation as a PNG spritesheet containing all frames.": "صدّر الحركة كشريط إطارات PNG.",
+			"Export your animation as a PNG spritesheet containing all frames.": "صدّر الحركة كشريط إطارات PNG فيه كل الفريمات.",
 			"Spritesheet layout options:": "ترتيب الشريط:",
 			"Columns": "أعمدة",
 			"Rows": "صفوف",
@@ -14702,7 +14702,124 @@ zlib.js 2012 - imaya [ https://github.com/imaya/zlib.js ] The MIT License
 			"Index by layer names": "ترقيم بأسماء الطبقات",
 			"Download ZIP": "تنزيل ZIP",
 			"Export your animation as an animated GIF.": "حوّل رسمتك لـGIF متحرك.",
-			"x": "×"
+			"x": "×",
+			"Actions": "أوامر",
+			"Backups may be erased without notice, so try to save your work to a file as soon as you can.": "النسخ الاحتياطية ممكن تتمسح من غير تنبيه، فاحفظ شغلك فى ملف بدري.",
+			"Browse Local Piskels": "الرسومات المحفوظة فى المتصفح",
+			"Browser not supported": "المتصفح مش مدعوم",
+			"Color shortcuts": "اختصارات الألوان",
+			"Combine": "دمج",
+			"Combine with your sprite": "دمج مع رسمتك",
+			"Could not load backup sessions, something went wrong.": "مش قادر يحمّل الجلسات، حصلت مشكلة.",
+			"Could not load snapshots, something went wrong.": "مش قادر يحمّل اللقطات، حصلت مشكلة.",
+			"Create palette": "بالِت جديدة",
+			"Customize shortcuts ?": "تخصيص الاختصارات؟",
+			"Data-uri for the exported framesheet": "data-uri لشريط الإطارات المصدَّر",
+			"Date": "التاريخ",
+			"Dimensions": "المقاسات",
+			"Download as file": "تنزيل كملف",
+			"Expand canvas to {{newSize}}": "توسيع الكانفس لـ{{newSize}}",
+			"Feedback welcome at": "رأيك يهمنا على",
+			"Frame size": "مقاس الإطار",
+			"Frames": "الإطارات",
+			"How do you want to import the new content?": "عايز تستورد المحتوى الجديد إزاى؟",
+			"If you forgot to save your work or if Piskel crashed, try to restore one of the automatically backed up sessions below.": "لو نسيت تحفظ شغلك أو التطبيق قفل، جرّب ترجّع واحدة من الجلسات اللى اتحفظت تلقائيًا تحت.",
+			"If you ignore this warning, please save often!": "لو تجاهلت التحذير ده، احفظ كتير!",
+			"Import From Picture": "استيراد من صورة",
+			"Import and Merge": "استيراد ودمج",
+			"Import as single image": "استيراد كصورة واحدة",
+			"Import as spritesheet": "استيراد كشريط إطارات",
+			"Import from file": "استيراد من ملف",
+			"Insert imported frames:": "إدخال الإطارات المستوردة:",
+			"Keep canvas size at {{size}}": "سيب مقاس الكانفس {{size}}",
+			"Load from Browser": "تحميل من المتصفح",
+			"Misc shortcuts": "اختصارات متنوعة",
+			"Name": "الاسم",
+			"Name :": "الاسم:",
+			"No session found ...": "مفيش جلسات...",
+			"No snapshot found ...": "مفيش لقطات...",
+			"Offset": "الإزاحة",
+			"Performance issues": "مشاكل أداء",
+			"Piskel is currently tested for:": "التطبيق متجرب على:",
+			"Replace": "استبدال",
+			"Replace your sprite": "استبدل رسمتك",
+			"Resize to": "غيّر المقاس لـ",
+			"Restore default shortcuts": "رجّع الاختصارات الافتراضية",
+			"Save": "حفظ",
+			"Save as File": "حفظ كملف",
+			"Save offline as File": "حفظ كملف",
+			"Save offline in Browser": "حفظ فى المتصفح",
+			"Select the insertion frame:": "اختار إطار الإدخال:",
+			"Selection shortcuts": "اختصارات التحديد",
+			"Session recorded {{date}}": "جلسة مسجّلة {{date}}",
+			"Smooth resize": "تغيير مقاس ناعم",
+			"Snapshot recorded {{date}}": "لقطة مسجّلة {{date}}",
+			"Sprite Information": "بيانات الرسمة",
+			"Storage shortcuts": "اختصارات الحفظ",
+			"The current sprite may exceed the recommendations for Piskel.": "الرسمة الحالية ممكن تعدّى التوصيات.",
+			"The image being imported is smaller ({{newSize}}) than the canvas size ({{size}}).": "الصورة المستوردة أصغر ({{newSize}}) من الكانفس ({{size}}).",
+			"The imported image is bigger than the current sprite.": "الصورة المستوردة أكبر من الرسمة الحالية.",
+			"This browser has not been tested with Piskel, you might experience unknown bugs and crashes if you decide to continue.": "المتصفح ده متجربش مع التطبيق؛ ممكن يحصل عطل. لو كملت، اعمل على مسؤوليتك.",
+			"This icon will remain on the bottom-right of the application until the performance issue is fixed. You can click it to see the details.": "الأيقونة دى هتفضل تحت يمين لحد ما مشكلة الأداء تتصلح. اضغط عليها تشوف التفاصيل.",
+			"To fix the issue, try adjusting your sprite settings:": "لحل المشكلة، جرّب تعدّل إعدادات الرسمة:",
+			"Tool shortcuts": "اختصارات الأدوات",
+			"View": "عرض",
+			"We strive to improve Piskel, its performance and stability, but this is a personal project with limited time and resources.": "بنحاول نحسّن الأداء والثبات، بس ده مشروع فردى بإمكانيات محدودة.",
+			"You can ignore this warning and continue working with your sprite but you might experience the following issues:": "تقدر تتجاهل التحذير وتكمل، بس ممكن تواجه المشاكل دى:",
+			"Your current browser (": "المتصفح بتاعك (",
+			"Your sprite will be saved as a .piskel file.": "رسمتك هتتحفظ كملف .piskel.",
+			"as new frames": "كإطارات جديدة",
+			"back": "رجوع",
+			"crashes": "أعطال",
+			"import": "استيراد",
+			"in existing frames": "فى الإطارات الموجودة",
+			"next": "التالى",
+			"number of colors": "عدد الألوان",
+			"number of frames": "عدد الإطارات",
+			"number of layers": "عدد الطبقات",
+			"saving failures": "فشل الحفظ",
+			"slowdowns": "بطء",
+			"sprite resolution": "دقة الرسمة",
+			"{{count}} saved": "{{count}} محفوظة",
+			"{{frames}}, size {{resolution}}, {{fps}}fps": "{{frames}} · مقاس {{resolution}} · {{fps}} إطار/ث",
+			"is not supported.": ") مش مدعوم.",
+			"Download the palette as a GPL file": "تنزيل البالِت كملف GPL",
+			"Exported image as data-uri": "الصورة المصدَّرة كـdata-uri",
+			"Import palette from an existing Image or from a palette file": "استيراد بالِت من صورة أو من ملف بالِت",
+			"Layer opacity ({{opacity}})": "شفافية الطبقة ({{opacity}})",
+			"palette name ...": "اسم البالِت ...",
+			"recommended: less than 10": "التوصية: أقل من ١٠",
+			"recommended: less than 256": "التوصية: أقل من ٢٥٦",
+			"recommended: less than 50": "التوصية: أقل من ٥٠",
+			"recommended: lower than 512x512": "التوصية: أقل من ٥١٢×٥١٢",
+			"Export as Image, as Spritesheet or as Animated GIF": "تصدير كصورة، أو شريط إطارات، أو GIF متحرك",
+			"Create a new sprite": "رسمة جديدة",
+			"Open preview in popup": "فتح المعاينة فى نافذة",
+			"Edit layer name": "تعديل اسم الطبقة",
+			"Delete selected layer": "مسح الطبقة المحددة",
+			"Crop to fit the content or the selection. Applies to all frames and layers!": "قص على المحتوى أو التحديد. بيأثر على كل الإطارات والطبقات!",
+			"Create a new palette": "بالِت جديدة",
+			"Resize the drawing area": "تغيير مقاس مساحة الرسم",
+			"Save locally or export as a file": "حفظ على الجهاز أو تصدير كملف",
+			"Import an existing image, an animated GIF or a .piskel file": "استيراد صورة أو GIF متحرك أو ملف .piskel",
+			"Enable grid": "تشغيل الشبكة",
+			"Resize drawing area": "تغيير مقاس مساحة الرسم",
+			"Full": "كامل",
+			"choose": "اختار",
+			"If you forgot to save your work or if Piskel crashed, try to restore one of the automatically backed up sessions below (up to 10 sessions).": "لو نسيت تحفظ شغلك أو التطبيق قفل، جرّب ترجّع واحدة من الجلسات اللى اتحفظت تلقائيًا تحت (لحد ١٠ جلسات).",
+			"We strive to improve Piskel, its performance and stability, but this is a personal project with limited time and resources. We prefer to warn you early rather than having you lose your work.": "بنحاول نحسّن الأداء والثبات، بس ده مشروع فردى بإمكانيات محدودة. بنفضّل ننبهك بدري بدل ما تخسر شغلك.",
+			"This icon will remain on the bottom-right of the application until the performance issue is fixed. You can click on it at anytime to display this information again.": "الأيقونة دى هتفضل تحت يمين لحد ما مشكلة الأداء تتصلح. تقدر تضغط عليها فى أى وقت تعرض المعلومات دى تانى.",
+			"Pen size from 1 to 4 pixels": "حجم القلم من ١ لـ٤ بكسل",
+			"Toggle grid": "تشغيل/إيقاف الشبكة",
+			"View more tools": "أدوات أكتر",
+			"Manage this palette": "إدارة البالِت",
+			"PREFERENCES": "الإعدادات",
+			"Pen size<br>from 1 to 4 pixels": "حجم القلم<br>من ١ لـ٤ بكسل",
+			"Performance problem detected, learn more.": "فيه مشكلة أداء، اعرف أكتر.",
+			"Scale the animation for export": "تكبير الحركة قبل التصدير",
+			"Uncheck to play the animation only one time.": "شيل العلامة لو عايز الحركة تتشغّل مرة واحدة.",
+			"1x": "١×",
+			"6x": "٦×"
 		};
 		var ATTRS = [
 			"title",
@@ -14819,6 +14936,20 @@ zlib.js 2012 - imaya [ https://github.com/imaya/zlib.js ] The MIT License
 				}, 400);
 			} catch (e) {}
 		}
+		document.addEventListener("mouseover", function(e) {
+			var el = e.target;
+			while (el && el !== document.body) {
+				trAttrs(el);
+				el = el.parentElement;
+			}
+		}, true);
+		document.addEventListener("focusin", function(e) {
+			var el = e.target;
+			while (el && el !== document.body) {
+				trAttrs(el);
+				el = el.parentElement;
+			}
+		}, true);
 		window.PISKEL_AR = {
 			map: MAP,
 			lookup,
@@ -14991,6 +15122,16 @@ zlib.js 2012 - imaya [ https://github.com/imaya/zlib.js ] The MIT License
 			}
 			setTimeout(build, 1200);
 		})();
+		function translateTemplates() {
+			var nodes = document.querySelectorAll("script[type=\"text/template\"]");
+			for (var i = 0; i < nodes.length; i++) {
+				var html = nodes[i].innerHTML;
+				if (!html || !/[A-Za-z]{2}/.test(html)) continue;
+				var out = trHtmlFragment(html);
+				if (out !== null && out !== html) nodes[i].innerHTML = out;
+			}
+		}
+		translateTemplates();
 		setTimeout(fixDefaultName, 1500);
 		setTimeout(fixDefaultName, 4e3);
 		if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
@@ -27769,4 +27910,4 @@ getTargetFrames(useAllLayers, useAllFrames) {
 })();
 
 //# sourceMappingURL=_app.js.map
-//# sourceMappingURL=piskel-packaged-2026-12-26-02-30.js.map
+//# sourceMappingURL=piskel-packaged-2026-12-26-03-09.js.map

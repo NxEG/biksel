@@ -341,7 +341,7 @@
         data-layer-index="{{layerindex}}" data-test-id="layer-item">
         <span class="layer-name" data-placement="top" data-test-id="layer-name">{{layername}}</span>
         <span class="layer-item-opacity" data-test-id="layer-opacity"
-              title="Layer opacity ({{opacity}})" rel="tooltip" data-placement="top">
+              title="شفافية الطبقة ({{opacity}})" rel="tooltip" data-placement="top">
             &#945;
         </span>
     </li>
@@ -407,7 +407,7 @@
 
   <script type="text/template" id="palettes-list-no-colors-partial">
     <div class="palettes-list-no-colors">
-      No color in this palette…
+      مفيش ألوان فى البالِت دى…
     </div>
   </script>
 </div>
@@ -583,11 +583,11 @@
     </style>
     <body>
       <div id="image-wrapper">
-        <img src="{{src}}" alt="Exported image as data-uri">
+        <img src="{{src}}" alt="الصورة المصدَّرة كـdata-uri">
       </div>
       <div id="bottom-wrapper">
         <textarea spellcheck="false" onclick="this.select()">{{src}}</textarea>
-        <span>Data-uri for the exported framesheet</span>
+        <span>data-uri لشريط الإطارات المصدَّر</span>
       </div>
     </body>
   </script>
@@ -668,7 +668,7 @@
   <script type="text/template" id="templates/dialogs/browse-backups.html">
   <div class="dialog-wrapper">
     <h3 class="dialog-head">
-      Browse backups
+      النسخ الاحتياطية
       <span class="dialog-close">X</span>
     </h3>
     <div class="dialog-content backups-wizard-container"></div>
@@ -682,10 +682,10 @@
       <div class="backups-icon icon-common-backup-white">&nbsp;</div>
       <div class="browse-backups-disclaimer-content">
         <!-- Keep in sync with MAX_SESSIONS in BackupService.js -->
-        If you forgot to save your work or if Piskel crashed, try to restore one of the automatically backed up sessions below (up to 10 sessions).
+        لو نسيت تحفظ شغلك أو التطبيق قفل، جرّب ترجّع واحدة من الجلسات اللى اتحفظت تلقائيًا تحت (لحد ١٠ جلسات).
         <br/>
         <br/>
-        Backups may be erased without notice, so try to save your work to a file as soon as you can.
+        النسخ الاحتياطية ممكن تتمسح من غير تنبيه، فاحفظ شغلك فى ملف بدري.
       </div>
     </div>
     <div class="session-list">
@@ -695,23 +695,23 @@
 </script>
 
 <script type="text/template" id="session-list-empty">
-<div class="centered-message session-list-empty">No session found ...</div>
+<div class="centered-message session-list-empty">مفيش جلسات...</div>
 </script>
 
 <script type="text/template" id="session-list-error">
-<div class="centered-message session-list-error">Could not load backup sessions, something went wrong.</div>
+<div class="centered-message session-list-error">مش قادر يحمّل الجلسات، حصلت مشكلة.</div>
 </script>
 
 <script type="text/template" id="session-list-item">
 <div class="session-item">
   <div class="session-details">
     <span class="session-details-title">{{name}} {{description}}</span>
-    <span class="session-details-info">Session recorded {{date}}</span>
-    <span class="session-details-info">{{count}} saved</span>
+    <span class="session-details-info">جلسة مسجّلة {{date}}</span>
+    <span class="session-details-info">{{count}} محفوظة</span>
   </div>
   <div class="session-actions">
-    <button class="button" data-session-id="{{id}}" data-action="delete">Delete</button>
-    <button class="button button-primary" data-session-id="{{id}}" data-action="view">View</button>
+    <button class="button" data-session-id="{{id}}" data-action="delete">مسح</button>
+    <button class="button button-primary" data-session-id="{{id}}" data-action="view">عرض</button>
   </div>
 </div>
 </script>
@@ -722,17 +722,17 @@
     <div class="snapshot-list"></div>
   </div>
   <div class="backups-step-actions">
-    <button class="button back-button">back</button>
+    <button class="button back-button">رجوع</button>
   </div>
 </div>
 </script>
 
 <script type="text/template" id="snapshot-list-empty">
-<div class="centered-message snapshot-list-empty">No snapshot found ...</div>
+<div class="centered-message snapshot-list-empty">مفيش لقطات...</div>
 </script>
 
 <script type="text/template" id="snapshot-list-error">
-<div class="centered-message snapshot-list-error">Could not load snapshots, something went wrong.</div>
+<div class="centered-message snapshot-list-error">مش قادر يحمّل اللقطات، حصلت مشكلة.</div>
 </script>
 
 <script type="text/template" id="snapshot-list-item">
@@ -740,11 +740,11 @@
   <div class="snapshot-preview lowcont-dark-picker-background"></div>
   <div class="snapshot-details">
     <span class="snapshot-details-title">{{name}} {{description}}</span>
-    <span class="snapshot-details-info">Snapshot recorded {{date}}</span>
-    <span class="snapshot-details-info">{{frames}}, size {{resolution}}, {{fps}}fps</span>
+    <span class="snapshot-details-info">لقطة مسجّلة {{date}}</span>
+    <span class="snapshot-details-info">{{frames}} · مقاس {{resolution}} · {{fps}} إطار/ث</span>
   </div>
   <div class="snapshot-actions">
-    <button class="button button-primary" data-action="load" data-snapshot-id="{{id}}">Load</button>
+    <button class="button button-primary" data-action="load" data-snapshot-id="{{id}}">تحميل</button>
   </div>
 </div>
 </script>
@@ -752,16 +752,16 @@
   <script type="text/template" id="templates/dialogs/browse-local.html">
   <div class="dialog-wrapper">
     <h3 class="dialog-head">
-      Browse Local Piskels
+      الرسومات المحفوظة فى المتصفح
       <span class="dialog-close">X</span>
     </h3>
     <div class="dialog-content" style="padding:10px 20px; font-size:1.5em; overflow: auto;">
       <table class="local-piskel-list">
         <thead>
           <tr class="local-piskel-list-head">
-            <td class="local-piskel-name">Name</td>
-            <td class="local-piskel-save-date">Date</td>
-            <td colspan=2>Actions</td>
+            <td class="local-piskel-name">الاسم</td>
+            <td class="local-piskel-save-date">التاريخ</td>
+            <td colspan=2>أوامر</td>
           </tr>
         </thead>
         <tbody></tbody>
@@ -774,44 +774,44 @@
   <tr class="local-piskel-item">
     <td class="local-piskel-name">{{name}}</td>
     <td class="local-piskel-save-date">{{date}}</td>
-    <td><button type="button" data-action="load" data-name="{{name}}" class="button button-primary local-piskel-load-button">Load</button></td>
-    <td><button type="button" data-action="delete" data-name="{{name}}" class="button local-piskel-delete-button">Delete</button></td>
+    <td><button type="button" data-action="load" data-name="{{name}}" class="button button-primary local-piskel-load-button">تحميل</button></td>
+    <td><button type="button" data-action="delete" data-name="{{name}}" class="button local-piskel-delete-button">مسح</button></td>
   </tr>
 </script>
 
   <script type="text/template" id="templates/dialogs/cheatsheet.html">
   <div id="cheatsheetContainer" class="dialog-wrapper">
     <h3 class="dialog-head">
-      <span class="dialog-title">Keyboard shortcuts</span>
+      <span class="dialog-title">اختصارات الكيبورد</span>
       <span class="dialog-close">X</span>
     </h3>
     <div class="cheatsheet-container dialog-content">
       <div class="cheatsheet-section">
-        <h3 class="cheatsheet-title">Tool shortcuts</h3>
+        <h3 class="cheatsheet-title">اختصارات الأدوات</h3>
         <ul class="cheatsheet-tool-shortcuts"></ul>
       </div>
       <div class="cheatsheet-section">
-        <h3 class="cheatsheet-title">Misc shortcuts</h3>
+        <h3 class="cheatsheet-title">اختصارات متنوعة</h3>
         <ul class="cheatsheet-misc-shortcuts"></ul>
       </div>
       <div class="cheatsheet-boxes">
         <div class="cheatsheet-section">
-          <h3 class="cheatsheet-title">Selection shortcuts</h3>
+          <h3 class="cheatsheet-title">اختصارات التحديد</h3>
           <ul class="cheatsheet-selection-shortcuts"></ul>
         </div>
         <div class="cheatsheet-section">
-          <h3 class="cheatsheet-title">Color shortcuts</h3>
+          <h3 class="cheatsheet-title">اختصارات الألوان</h3>
           <ul class="cheatsheet-color-shortcuts"></ul>
         </div>
         <div class="cheatsheet-section">
-          <h3 class="cheatsheet-title">Storage shortcuts</h3>
+          <h3 class="cheatsheet-title">اختصارات الحفظ</h3>
           <ul class="cheatsheet-storage-shortcuts"></ul>
         </div>
       </div>
     </div>
     <div class="cheatsheet-actions">
-      <span class="cheatsheet-helptext" rel="tooltip" data-placement="top" title="!!!Set in CheatsheetController!!!"><b>Customize shortcuts ?</b></span>
-      <button type="button" name="cheatsheet-restore-defaults" data-action="restore-defaults" class="button cheatsheet-button cheatsheet-restore-defaults">Restore default shortcuts</button>
+      <span class="cheatsheet-helptext" rel="tooltip" data-placement="top" title="!!!Set in CheatsheetController!!!"><b>تخصيص الاختصارات؟</b></span>
+      <button type="button" name="cheatsheet-restore-defaults" data-action="restore-defaults" class="button cheatsheet-button cheatsheet-restore-defaults">رجّع الاختصارات الافتراضية</button>
     </div>
 
     <!-- Event trap to capture keyboard remaps -->
@@ -832,22 +832,22 @@
   <script type="text/template" id="templates/dialogs/create-palette.html">
   <div class="dialog-wrapper">
     <h3 class="dialog-head">
-      <span class="dialog-title">Create palette</span>
+      <span class="dialog-title">بالِت جديدة</span>
       <span class="dialog-close">X</span>
     </h3>
     <div class="dialog-create-palette" style="font-size:1.3em">
         <div class="create-palette-section form-section">
-          <span class="create-palette-name-label">Name</span>
-          <input type="text" class="textfield create-palette-name-input" name="palette-name" placeholder="palette name ..."/>
+          <span class="create-palette-name-label">الاسم</span>
+          <input type="text" class="textfield create-palette-name-input" name="palette-name" placeholder="اسم البالِت ..."/>
           <div class="create-palette-import-section">
             <button
               type="button"
-              rel="tooltip" data-placement="right" title="Import palette from an existing Image or from a palette file"
-              class="button  button-primary create-palette-import-button">Import from file</button>
+              rel="tooltip" data-placement="right" title="استيراد بالِت من صورة أو من ملف بالِت"
+              class="button  button-primary create-palette-import-button">استيراد من ملف</button>
             <button
               type="button"
-              rel="tooltip" data-placement="right" title="Download the palette as a GPL file"
-              class="button  button-primary create-palette-download-button">Download as file</button>
+              rel="tooltip" data-placement="right" title="تنزيل البالِت كملف GPL"
+              class="button  button-primary create-palette-download-button">تنزيل كملف</button>
             <input style="display:none"
               class="create-palette-import-input"
               type="file" value="file" accept="*"/>
@@ -895,10 +895,10 @@
           </div>
         </div>
         <div class="create-palette-actions">
-          <button type="button" name="create-palette-cancel" data-action="cancel" class="button create-palette-cancel">Cancel</button>
-          <button type="button" name="create-palette-delete" data-action="delete" class="button button-primary create-palette-delete">Delete</button>
-          <!-- <button type="button" name="create-palette-clone" class="button button-primary create-palette-clone">Save as new</button> -->
-          <button type="button" name="create-palette-submit" data-action="submit" class="button button-primary create-palette-submit">Save</button>
+          <button type="button" name="create-palette-cancel" data-action="cancel" class="button create-palette-cancel">إلغاء</button>
+          <button type="button" name="create-palette-delete" data-action="delete" class="button button-primary create-palette-delete">مسح</button>
+          <!-- <button type="button" name="create-palette-clone" class="button button-primary create-palette-clone">حفظ كنسخة جديدة</button> -->
+          <button type="button" name="create-palette-submit" data-action="submit" class="button button-primary create-palette-submit">حفظ</button>
         </div>
     </div>
   </div>
@@ -917,7 +917,7 @@
   <script type="text/template" id="templates/dialogs/import.html">
   <div class="dialog-wrapper">
     <h3 class="dialog-head">
-      Import and Merge
+      استيراد ودمج
       <span class="dialog-close">X</span>
     </h3>
     <div class="dialog-content import-wizard-container"></div>
@@ -928,7 +928,7 @@
 <div class="import-step-container import-image-container">
   <form action="" method="POST" name="import-image-form">
     <div class="import-section">
-      <span class="dialog-section-title">Name :</span><span class="import-image-file-name"></span>
+      <span class="dialog-section-title">الاسم:</span><span class="import-image-file-name"></span>
     </div>
     <div class="import-section">
       <div class="import-section-preview"></div>
@@ -936,39 +936,39 @@
     <div class="import-section">
       <label class="dialog-section-radio-label">
         <input class="dialog-section-radio" name="import-type" value="single" type="radio" checked="checked">
-        Import as single image
+        استيراد كصورة واحدة
       </label>
     </div>
     <div class="import-section import-subsection">
-      <span class="dialog-section-title">Resize to</span>
-      <span data-number-field="resize-width" data-input-class="import-size-field" data-input-test-id="import-resize-width"></span>x
+      <span class="dialog-section-title">غيّر المقاس لـ</span>
+      <span data-number-field="resize-width" data-input-class="import-size-field" data-input-test-id="import-resize-width"></span>×
       <span data-number-field="resize-height" data-input-class="import-size-field" data-input-test-id="import-resize-height"></span>
     </div>
     <div class="import-section import-subsection">
-      <span class="import-section-title">Smooth resize</span>
+      <span class="import-section-title">تغيير مقاس ناعم</span>
       <input type="checkbox" class="checkbox-fix" checked="checked" name="smooth-resize-checkbox" value="1"/>
     </div>
     <div class="import-section">
       <label class="dialog-section-radio-label">
         <input class="dialog-section-radio" name="import-type" value="sheet" type="radio">
-        Import as spritesheet
+        استيراد كشريط إطارات
       </label>
     </div>
     <div class="import-section import-subsection">
-      <span class="dialog-section-title">Frame size</span>
-      <span data-number-field="frame-size-x" data-input-class="import-size-field" data-input-test-id="import-frame-size-x"></span>x
+      <span class="dialog-section-title">مقاس الإطار</span>
+      <span data-number-field="frame-size-x" data-input-class="import-size-field" data-input-test-id="import-frame-size-x"></span>×
       <span data-number-field="frame-size-y" data-input-class="import-size-field" data-input-test-id="import-frame-size-y"></span>
     </div>
     <div class="import-section import-subsection">
-      <span class="dialog-section-title">Offset</span>
-      <span data-number-field="frame-offset-x" data-input-class="import-size-field" data-input-test-id="import-frame-offset-x"></span>x
+      <span class="dialog-section-title">الإزاحة</span>
+      <span data-number-field="frame-offset-x" data-input-class="import-size-field" data-input-test-id="import-frame-offset-x"></span>×
       <span data-number-field="frame-offset-y" data-input-class="import-size-field" data-input-test-id="import-frame-offset-y"></span>
     </div>
   </form>
   <div class="import-step-buttons">
-    <button class="import-back-button button">back</button>
+    <button class="import-back-button button">رجوع</button>
     <!-- A disabled button gets no mouse events: the wrapper holds the tooltip saying why it's disabled. -->
-    <span class="import-next-wrapper" rel="tooltip" data-placement="top" data-original-title="" data-test-id="import-next-wrapper"><button class="import-next-button button button-primary">next</button></span>
+    <span class="import-next-wrapper" rel="tooltip" data-placement="top" data-original-title="" data-test-id="import-next-wrapper"><button class="import-next-button button button-primary">التالى</button></span>
   </div>
 </div>
 </script>
@@ -982,20 +982,20 @@
 
   <div class="import-step-content">
     <div class="import-mode">
-      <div class="import-mode-title">How do you want to import the new content?</div>
+      <div class="import-mode-title">عايز تستورد المحتوى الجديد إزاى؟</div>
       <div class="import-mode-section">
-        <span class="import-mode-section-description">Combine with your sprite</span>
-        <button class="import-mode-merge-button button-primary button">Combine</button>
+        <span class="import-mode-section-description">دمج مع رسمتك</span>
+        <button class="import-mode-merge-button button-primary button">دمج</button>
       </div>
       <div class="import-mode-section">
-        <span class="import-mode-section-description">Replace your sprite</span>
-        <button class="import-mode-replace-button button-primary button">Replace</button>
+        <span class="import-mode-section-description">استبدل رسمتك</span>
+        <button class="import-mode-replace-button button-primary button">استبدال</button>
       </div>
     </div>
 
     <div class="import-step-buttons">
-      <button class="import-back-button button">back</button>
-      <button style="display: none" class="import-next-button button button-primary">next</button>
+      <button class="import-back-button button">رجوع</button>
+      <button style="display: none" class="import-next-button button button-primary">التالى</button>
     </div>
   </div>
 </div>
@@ -1003,19 +1003,19 @@
 
 <script type="text/template" id="import-meta-content">
   <div class="import-name">
-    <span class="import-meta-label">Name</span>
+    <span class="import-meta-label">الاسم</span>
     <span class="import-meta-value" title="{{name}}">{{name}}</span>
   </div>
   <div class="import-dimensions">
-    <span class="import-meta-label">Dimensions</span>
+    <span class="import-meta-label">المقاسات</span>
     <span class="import-meta-value">{{dimensions}}</span>
   </div>
   <div class="import-frames">
-    <span class="import-meta-label">Frames</span>
+    <span class="import-meta-label">الإطارات</span>
     <span class="import-meta-value">{{frames}}</span>
   </div>
   <div class="import-layers">
-    <span class="import-meta-label">Layers</span>
+    <span class="import-meta-label">الطبقات</span>
     <span class="import-meta-value">{{layers}}</span>
   </div>
 </script>
@@ -1035,8 +1035,8 @@
       <div class="import-resize-anchor-container"></div>
     </div>
     <div class="import-step-buttons">
-      <button class="import-back-button button">back</button>
-      <button class="import-next-button button button-primary">next</button>
+      <button class="import-back-button button">رجوع</button>
+      <button class="import-next-button button button-primary">التالى</button>
     </div>
   </div>
 </div>
@@ -1045,16 +1045,16 @@
 <script type="text/template" id="import-resize-bigger-partial">
 <div class="import-resize-bigger">
   <div class="import-resize-section">
-    The imported image is bigger than the current sprite.
+    الصورة المستوردة أكبر من الرسمة الحالية.
   </div>
   <div class="import-resize-section">
     <label class="import-resize-option">
       <input type="radio" name="resize-mode" id="resize-option-expand" value="expand" {{expandChecked}}/>
-      <span>Expand canvas to {{newSize}}</span>
+      <span>توسيع الكانفس لـ{{newSize}}</span>
     </label>
     <label class="import-resize-option">
       <input type="radio" name="resize-mode" id="resize-option-keep" value="keep" {{keepChecked}}/>
-      <span>Keep canvas size at {{size}}</span>
+      <span>سيب مقاس الكانفس {{size}}</span>
     </label>
   </div>
 </div>
@@ -1063,7 +1063,7 @@
 <script type="text/template" id="import-resize-smaller-partial">
 <div class="import-resize-smaller">
   <div class="import-resize-section">
-    The image being imported is smaller ({{newSize}}) than the canvas size ({{size}}).
+    الصورة المستوردة أصغر ({{newSize}}) من الكانفس ({{size}}).
   </div>
 </div>
 </script>
@@ -1076,24 +1076,24 @@
   </div>
 
   <div class="import-step-content">
-    <div>Select the insertion frame:</div>
+    <div>اختار إطار الإدخال:</div>
     <div class="insert-frame-preview"></div>
     <div class="insert-mode-container">
       <div class="insert-mode-option-label">
-        Insert imported frames:
+        إدخال الإطارات المستوردة:
       </div>
       <label class="insert-mode-option">
         <input type="radio" name="insert-mode" id="insert-mode-add" value="add" checked="checked"/>
-        <span>as new frames</span>
+        <span>كإطارات جديدة</span>
       </label>
       <label class="insert-mode-option">
         <input type="radio" name="insert-mode" id="insert-mode-insert" value="insert"/>
-        <span>in existing frames</span>
+        <span>فى الإطارات الموجودة</span>
       </label>
     </div>
     <div class="import-step-buttons">
-      <button class="import-back-button button">back</button>
-      <button class="import-next-button button button-primary">import</button>
+      <button class="import-back-button button">رجوع</button>
+      <button class="import-next-button button button-primary">استيراد</button>
     </div>
   </div>
 </div>
@@ -1102,31 +1102,30 @@
   <script type="text/template" id="templates/dialogs/performance-info.html">
   <div class="dialog-wrapper">
     <h3 class="dialog-head">
-      Performance issues
+      مشاكل أداء
       <span class="dialog-close">X</span>
     </h3>
     <div class="dialog-performance-info-body">
-      <p>The current sprite may exceed the recommendations for Piskel.</p>
-      <p>You can ignore this warning and continue working with your sprite but you might experience the following issues:</p>
+      <p>الرسمة الحالية ممكن تعدّى التوصيات.</p>
+      <p>تقدر تتجاهل التحذير وتكمل، بس ممكن تواجه المشاكل دى:</p>
       <ul>
-        <li>saving failures</li>
-        <li>slowdowns</li>
-        <li>crashes</li>
+        <li>فشل الحفظ</li>
+        <li>بطء</li>
+        <li>أعطال</li>
       </ul>
-      <p>If you ignore this warning, please save often!</p>
-      <p>To fix the issue, try adjusting your sprite settings:</p>
+      <p>لو تجاهلت التحذير ده، احفظ كتير!</p>
+      <p>لحل المشكلة، جرّب تعدّل إعدادات الرسمة:</p>
        <ul>
-        <li>sprite resolution <sup title="recommended: lower than 512x512" rel="tooltip" data-placement="top">?</sup></li>
-        <li>number of layers <sup title="recommended: less than 10" rel="tooltip" data-placement="top">?</sup></li>
-        <li>number of frames <sup title="recommended: less than 50" rel="tooltip" data-placement="top">?</sup></li>
-        <li>number of colors <sup title="recommended: less than 256" rel="tooltip" data-placement="top">?</sup></li>
+        <li>دقة الرسمة <sup title="التوصية: أقل من ٥١٢×٥١٢" rel="tooltip" data-placement="top">?</sup></li>
+        <li>عدد الطبقات <sup title="التوصية: أقل من ١٠" rel="tooltip" data-placement="top">?</sup></li>
+        <li>عدد الإطارات <sup title="التوصية: أقل من ٥٠" rel="tooltip" data-placement="top">?</sup></li>
+        <li>عدد الألوان <sup title="التوصية: أقل من ٢٥٦" rel="tooltip" data-placement="top">?</sup></li>
       </ul>
-      <p>We strive to improve Piskel, its performance and stability, but this is a personal project with limited time and resources.
-         We prefer to warn you early rather than having you lose your work.</p>
-      <p>Feedback welcome at <a href="https://github.com/piskelapp/piskel" target="_blank">https://github.com/piskelapp/piskel</a></p>
+      <p>بنحاول نحسّن الأداء والثبات، بس ده مشروع فردى بإمكانيات محدودة. بنفضّل ننبهك بدري بدل ما تخسر شغلك.</p>
+      <p>رأيك يهمنا على <a href="https://github.com/piskelapp/piskel" target="_blank">https://github.com/piskelapp/piskel</a></p>
       <p>
         <div class="warning-icon icon-common-warning-red">&nbsp;</div>
-        <div class="warning-icon-info">This icon will remain on the bottom-right of the application until the performance issue is fixed. You can click on it at anytime to display this information again.</div>
+        <div class="warning-icon-info">الأيقونة دى هتفضل تحت يمين لحد ما مشكلة الأداء تتصلح. تقدر تضغط عليها فى أى وقت تعرض المعلومات دى تانى.</div>
       </p>
     </div>
   </div>
@@ -1135,18 +1134,18 @@
   <script type="text/template" id="templates/dialogs/unsupported-browser.html">
   <div class="dialog-wrapper">
     <h3 class="dialog-head">
-      Browser not supported
+      المتصفح مش مدعوم
       <span class="dialog-close">X</span>
     </h3>
     <div class="dialog-content">
-      <p>Your current browser (<span id="current-user-agent"></span>) is not supported.</p>
-      <p>Piskel is currently tested for:</p>
+      <p>المتصفح بتاعك (<span id="current-user-agent"></span>) is not supported.</p>
+      <p>التطبيق متجرب على:</p>
       <ul class="supported-browser-list">
         <li>Google Chrome <a href="https://www.google.com/chrome/browser/desktop/" target="_blank">https://www.google.com/chrome/browser/desktop/</a></li>
         <li>Mozilla Firefox <a href="https://www.mozilla.org/en-US/firefox/" target="_blank">https://www.mozilla.org/en-US/firefox/</a></li>
         <li>Microsoft Edge <a href="https://www.microsoft.com/en-us/windows/microsoft-edge" target="_blank">https://www.microsoft.com/en-us/windows/microsoft-edge</a></li>
       </ul>
-      <p>This browser has not been tested with Piskel, you might experience unknown bugs and crashes if you decide to continue.</p>
+      <p>المتصفح ده متجربش مع التطبيق؛ ممكن يحصل عطل. لو كملت، اعمل على مسؤوليتك.</p>
     </div>
   </div>
 </script>
@@ -1338,14 +1337,14 @@
   <script type="text/template" id="templates/settings/save.html">
   <div class="settings-section settings-section-save">
     <form action="" method="POST" class="save-form" name="save-form">
-      <div class="settings-title">Sprite Information</div>
+      <div class="settings-title">بيانات الرسمة</div>
       <div class="settings-item">
         <div class="settings-form-section" style="overflow:hidden">
-          <label class="row" style="line-height:20px;">Title : </label>
+          <label class="row" style="line-height:20px;">العنوان: </label>
           <input id="save-name" type="text" class="save-field textfield" autocomplete="off" data-test-id="save-name" />
         </div>
         <div class="settings-form-section">
-          <label class="row" style="line-height:20px;">Description : </label>
+          <label class="row" style="line-height:20px;">الوصف: </label>
           <textarea id="save-description" class="save-field textfield"></textarea>
         </div>
       </div>
@@ -1355,51 +1354,51 @@
 
 <!-- save-localstorage-partial -->
 <script type="text/template" id="save-localstorage-partial">
-  <div class="settings-title">Save offline in Browser</div>
+  <div class="settings-title">حفظ فى المتصفح</div>
   <div class="settings-item">
     <input type="button" class="button button-primary" id="save-localstorage-button" value="Save in Browser" />
-    <div class="save-status">Your piskel will be saved locally and will only be accessible from this browser.</div>
+    <div class="save-status">رسمتك هتتحفظ على الجهاز وهتكون متاحة من المتصفح ده بس.</div>
   </div>
 </script>
 
 <!-- save-desktop-partial -->
 <script type="text/template" id="save-desktop-partial">
-  <div class="settings-title">Save as File</div>
+  <div class="settings-title">حفظ كملف</div>
   <div class="settings-item">
     <input type="button" class="button button-primary" id="save-desktop-button" value="Save" />
     <input type="button" class="button button-primary" id="save-desktop-as-new-button" value="Save as ..." />
-    <div class="save-status">Your sprite will be saved as a .piskel file.</div>
+    <div class="save-status">رسمتك هتتحفظ كملف .piskel.</div>
   </div>
 </script>
 
 <!-- save-file-download-partial -->
 <script type="text/template" id="save-file-download-partial">
-  <div class="settings-title">Save offline as File</div>
+  <div class="settings-title">حفظ كملف</div>
   <div class="settings-item">
     <input type="button" class="button button-primary" id="save-file-download-button" value="Save as .piskel" data-test-id="save-file-download-button" />
-    <div class="save-status">Your sprite will be downloaded as a .piskel file.</div>
+    <div class="save-status">رسمتك هتتنزّل كملف .piskel.</div>
   </div>
 </script>
 
   <script type="text/template" id="templates/settings/import.html">
   <div class="settings-section settings-section-import">
     <div class="settings-title">
-      Load from Browser
+      تحميل من المتصفح
     </div>
     <div class="settings-item">
-      <span>Load a <span class="import-highlight">local piskel</span> saved in this Browser</span>
+      <span>حمّل <span class="import-highlight">رسمة محفوظة</span> محفوظة فى المتصفح</span>
       <div class="import-section">
-        <button type="button" class="button  button-primary browse-local-button">Browse local saves</button>
+        <button type="button" class="button  button-primary browse-local-button">الرسومات المحفوظة</button>
       </div>
     </div>
     <div class="settings-title">
-      Load .piskel file
+      تحميل ملف .piskel
     </div>
     <div class="settings-item">
-      <span>Load a <span class="import-highlight">.piskel</span> file from your computer</span>
+      <span>حمّل <span class="import-highlight">.piskel</span> ملف من جهازك</span>
 
       <div class="import-section">
-        <button type="button" class="button  button-primary open-piskel-button" data-test-id="import-piskel-button">Browse .piskel files</button>
+        <button type="button" class="button  button-primary open-piskel-button" data-test-id="import-piskel-button">اختار ملف .piskel</button>
         <span class="file-input-open-piskel-status"></span>
         <input style="display:none"
           type="file" name="open-piskel-input"
@@ -1407,24 +1406,24 @@
       </div>
     </div>
     <div class="settings-title">
-      Import From Picture
+      استيراد من صورة
     </div>
     <div class="settings-item">
-      <div style="margin-top:5px;margin-bottom:5px;">Supports <span class="import-highlight">PNG, JPG, BMP, Animated GIF</span></div>
+      <div style="margin-top:5px;margin-bottom:5px;">بيدعم <span class="import-highlight">PNG · JPG · BMP · GIF متحرك</span></div>
       <div class="import-section">
-        <button type="button" class="button  button-primary file-input-button" data-test-id="import-image-button">Browse images</button>
+        <button type="button" class="button  button-primary file-input-button" data-test-id="import-image-button">اختار صورة</button>
         <input style="display:none"
           type="file" name="file-upload-input"
           value="file" accept="image/*"/>
       </div>
     </div>
     <div class="settings-title">
-      Recover recent sessions
+      رجّع الجلسات الأخيرة
     </div>
     <div class="settings-item">
-      Browse backups of previous sessions.
+      نسخ احتياطية من جلسات سابقة.
       <div style="margin-top:10px;">
-        <button type="button" class="button button-primary browse-backups-button" data-test-id="browse-backups-button">Browse backups</button>
+        <button type="button" class="button button-primary browse-backups-button" data-test-id="browse-backups-button">النسخ الاحتياطية</button>
       </div>
     </div>
   </div>
@@ -1590,9 +1589,9 @@
     /**
      * This file is compiled to JavaScript and inlined into index.html via
      * @@include('piskel-boot.ts'). During build, the html-include vite plugin
-     * replaces -2026-12-26-02-30 with the build timestamp (e.g. '-2026-04-05-12-19').
+     * replaces -2026-12-26-03-09 with the build timestamp (e.g. '-2026-04-05-12-19').
      */
-    const version = "-2026-12-26-02-30";
+    const version = "-2026-12-26-03-09";
     if (!window.piskelReadyCallbacks) {
         window.piskelReadyCallbacks = [];
     }
