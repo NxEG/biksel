@@ -14861,6 +14861,102 @@ zlib.js 2012 - imaya [ https://github.com/imaya/zlib.js ] The MIT License
 			setTimeout(apply, 3500);
 			window.addEventListener("resize", schedule);
 		})();
+		(function seedPalettes() {
+			try {
+				var KEY = "piskel.palettes";
+				if (window.localStorage.getItem(KEY)) return;
+				window.localStorage.setItem(KEY, JSON.stringify([
+					{
+						id: "biksel-32",
+						name: "بكسل ٣٢",
+						colors: [
+							"#000000",
+							"#1D2B53",
+							"#7E2553",
+							"#008751",
+							"#AB5236",
+							"#5F574F",
+							"#C2C3C7",
+							"#FFF1E8",
+							"#FF004D",
+							"#FFA300",
+							"#FFEC27",
+							"#00E436",
+							"#29ADFF",
+							"#83769C",
+							"#FF77A8",
+							"#FFCCAA",
+							"#291814",
+							"#111D35",
+							"#422136",
+							"#125359",
+							"#742F29",
+							"#49333B",
+							"#A28879",
+							"#F3EF7D",
+							"#BE1250",
+							"#FF6C24",
+							"#A8E72E",
+							"#00B543",
+							"#065AB5",
+							"#754665",
+							"#FF6E59",
+							"#FF9D81"
+						]
+					},
+					{
+						id: "biksel-gray16",
+						name: "رمادى ١٦",
+						colors: [
+							"#000000",
+							"#111111",
+							"#222222",
+							"#333333",
+							"#444444",
+							"#555555",
+							"#666666",
+							"#777777",
+							"#888888",
+							"#999999",
+							"#AAAAAA",
+							"#BBBBBB",
+							"#CCCCCC",
+							"#DDDDDD",
+							"#EEEEEE",
+							"#FFFFFF"
+						]
+					},
+					{
+						id: "biksel-basic8",
+						name: "أساسى ٨",
+						colors: [
+							"#000000",
+							"#FFFFFF",
+							"#FF0000",
+							"#00FF00",
+							"#0000FF",
+							"#FFFF00",
+							"#FF00FF",
+							"#00FFFF"
+						]
+					}
+				]));
+			} catch (e) {}
+		})();
+		(function selectDefaultPalette() {
+			function pick() {
+				try {
+					var app = window.pskl && window.pskl.app;
+					var pl = app && app.palettesListController;
+					if (!pl) return;
+					if (pl.selectPalette) pl.selectPalette("biksel-32");
+					if (pl.fillPaletteList) pl.fillPaletteList();
+					if (pl.fillColorListContainer) pl.fillColorListContainer();
+				} catch (e) {}
+			}
+			setTimeout(pick, 2e3);
+			setTimeout(pick, 4e3);
+		})();
 		(function panelsOverlay() {
 			function build() {
 				if (document.getElementById("bk-panels-btn")) return;
@@ -27673,4 +27769,4 @@ getTargetFrames(useAllLayers, useAllFrames) {
 })();
 
 //# sourceMappingURL=_app.js.map
-//# sourceMappingURL=piskel-packaged-2026-12-26-02-21.js.map
+//# sourceMappingURL=piskel-packaged-2026-12-26-02-25.js.map
