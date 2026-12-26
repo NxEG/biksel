@@ -1,14 +1,15 @@
 # BUILD — بصمة البناء (كل ملف لوحده)
 zip: biksel.zip
-zip_sha256: b5128a25b8e4556442220b0c384d18b79b9bac98a29d99e1690e525f9bb4806d
-zip_bytes: 1465972
+zip_sha256: 0e90240cb64e8a3d5872415017dd615486eb33ebaea9e5ac0a506ab7d8691af1
+zip_bytes: 1475540
 fetch_calls_app_code: 10
 fetch_calls_service_worker: 0  (same-origin cache only)
-external_urls_in_code: 91
+external_urls_in_code: 103
 zip_deterministic: yes  (sorted entries, fixed 1980-01-01 timestamps, deflate 9)
 
 ## هاش كل ملف جوّه الزيب
 LICENSE                cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+NOTICE                 379dd95166c5ccada334d13d7133574d03b1400e56d7da3cce0aca5022b2a80b
 README.md              0682c1fa8a6b11cf2f8732ca388a3bfc06db6fad28b1bf9da2aba50252ceb176
 css/fonts/icomoon.eot  0935e10540bba53d0b2c676587c64c4ff5d4e9da39edb87bcfb0f3df8dbbf563
 css/fonts/icomoon.svg  aa673505c0011c1097faa57a738614eebe359bf0f1885a256e7ad2ffeaad1491
@@ -18,16 +19,18 @@ css/fonts/piskel.eot   f463694b024c8b91b179c88b194573a1f8b27e824a655868d4d7b6d6a
 css/fonts/piskel.svg   0d6970f9f374990970e54f0aed464bd3353d0d3f45aa4345726606baa95c9a73
 css/fonts/piskel.ttf   75c612c89296badb8a3f579fdd7ad7af805dd6b4f029d124b334cd22cb4af3f8
 css/fonts/piskel.woff  0dcf9dbc778d42e514c07a83e42ff73800c25979337e751835ad237e8673900a
-css/piskel-style-packaged-2026-12-26-01-44.css cbe74ddc74f8e89ab7a7f33221e227a55ac81af3f4acbc015cd419ee6a61b0d4
+css/piskel-style-packaged-2026-12-26-01-52.css 4dee6d8bd5f7a157d9b7edf10b370174100ac888b2976955c0207d823068490b
 icon.svg               c361e11ccad9d3faa46f9f33a7a6631b2ed42ac7816c64c5ba65231621248aa3
-index.html             9d81f6b75128ecae1df8b15884e04d03fc11e82a3a4f03dc8510b74433c4984d
-js/piskel-packaged-2026-12-26-01-44.js c1602a272cbebd4f3e4eb163e312ce81c2445dc4cd60e946dd81da64444f561e
-js/piskel-packaged-2026-12-26-01-44.js.map 236ec0b5e7a1f917a8543408988167c021f9c36ec284fe702fbbb06afb6ac31d
-js/piskel-packaged-min-2026-12-26-01-44.js 1536af0d27015575b1795771eba9023fffca5fd80a4723919ddd5f80da99b036
-js/piskel-packaged-min-2026-12-26-01-44.js.map ec96b969d10d5a1ef07530d9ec3bff51b80aa9c444d4d67b97215c863a757732
+index.html             634b97e0b4242e90f3211d7d33e8e303da265a95a2f38ea109a22b110c240e5a
+js/piskel-packaged-2026-12-26-01-52.js a8a98daca732985ea4638382dd0aea9da253e737d9f75c83af30634100b83662
+js/piskel-packaged-2026-12-26-01-52.js.map 583af8b599367d9870cbe538c2af3ee87d5c97b378a6138ebdb0f4b2b243e4f8
+js/piskel-packaged-min-2026-12-26-01-52.js fceafbff75cebe994ace2ab98f0b69b6e95f56b15033737fbe06cb436404ae0c
+js/piskel-packaged-min-2026-12-26-01-52.js.map 6db2eee4a903cb5c6e3c6977f41079557aaa4f8ce52975d8f9df4979350edd01
+licenses.html          b51df0de854d0d051c7f05c1096776b3d99c5c805ad8aa64a989fef90d70ab96
 manifest.webmanifest   97a8f56c2539a2c406cfe73aee4d3b3d8ed62c27f9632c0797c94f9f01e3d37b
-piskelapp-partials/main-partial.html e33a467320cd0b32ec407c541e8fa4aec3d4b00552d7cfa4faf31d4c27687675
-piskelapp-partials/piskel-web-partial-kids.html 88556eba6d204bd62895e2dcdb38d7aaf2c042cc7247e673825b9c0478ca0483
-piskelapp-partials/piskel-web-partial.html 66be6ca4f6efa835ed6941f71f50e31a8e589c0fa1489cf5d2aa1594f0dc449c
+piskelapp-partials/main-partial.html 5cf9f5b914c56a5e432ee6cd016e62b85611267c0d1775d263cc0066545f2ef0
+piskelapp-partials/piskel-web-partial-kids.html e825ff6e9204f0d7fcaf1b4a51f70924a3f7ac6dd9a370acdfd83adf8d08aad0
+piskelapp-partials/piskel-web-partial.html 4d0122c77481882b87a2f4a0d024ea451e554b002439b3a3818a69c3aab53f44
+privacy.html           a264a48616b42a6e32b0a00ef8ce72263b178a89b175f664027a52bbeab02d19
 robots.txt             77bd6f6470dd8840f1e8f972d84d7911810e7c66797e663032ccc03f1183ff14
-sitemap.xml            632c2970a8ab21291db5971be7cc4d9113db6b7bd19bb7352d56ebb819762127
+sitemap.xml            b754b93bc2cfcc45a7593334952ff06ff6e59e0cadde7cc64573e699188bbdd3

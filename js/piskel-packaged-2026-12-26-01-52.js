@@ -14674,33 +14674,35 @@ zlib.js 2012 - imaya [ https://github.com/imaya/zlib.js ] The MIT License
 			"Resolution": "الدقة",
 			"Others": "غير كده",
 			"Convert your sprite to an animated GIF.": "حوّل رسمتك لـGIF متحرك.",
-			"Loop repeatedly": "تكرار مستمر",
+			"Loop repeatedly": "تكرار",
 			"Download": "تنزيل",
-			"Download as an animated GIF.": "تنزيل كـGIF متحرك.",
+			"Download as an animated GIF.": "تنزيل كـGIF",
 			"Convert your sprite to a PNG image.": "حوّل رسمتك لصورة PNG.",
-			"Download as a PNG image.": "تنزيل كصورة PNG.",
+			"Download as a PNG image.": "تنزيل كصورة PNG",
 			"Convert your sprite to a spritesheet.": "حوّل رسمتك لشريط إطارات.",
-			"Download as a spritesheet.": "تنزيل كشريط إطارات.",
+			"Download as a spritesheet.": "تنزيل كشريط",
 			"Export": "تصدير",
-			"1 or more (no decimals)": "رقم صحيح أكبر من صفر",
-			"Too many colors: can not preserve original colors or transparency.": "ألوان كتير: مش هيقدر يحافظ على الألوان الأصلية أو الشفافية.",
-			"Export your animation as a PNG spritesheet containing all frames.": "صدّر الحركة كشريط إطارات PNG فيه كل الفريمات.",
-			"Spritesheet layout options:": "خيارات ترتيب الشريط:",
+			"1 or more (no decimals)": "رقم صحيح",
+			"Too many colors: can not preserve original colors or transparency.": "ألوان كتير: مش هيقدر يحافظ على الشفافية.",
+			"Export your animation as a PNG spritesheet containing all frames.": "صدّر الحركة كشريط إطارات PNG.",
+			"Spritesheet layout options:": "ترتيب الشريط:",
 			"Columns": "أعمدة",
 			"Rows": "صفوف",
-			"Spritesheet file export:": "تصدير الشريط كملف:",
-			"Spritesheet data-uri export:": "تصدير الشريط كـdata-uri:",
-			"Open the spritesheet as a data-uri": "افتح الشريط كـdata-uri",
-			"PixiJS Movie export:": "تصدير فيلم PixiJS:",
-			"Inline spritesheet as data-uri": "الشريط مضمّن كـdata-uri",
-			"Spritesheet with JSON metadata": "الشريط مع بيانات JSON",
-			"Selected frame export:": "تصدير الفريم المحدد:",
-			"Single frame as a PNG file": "فريم واحد كملف PNG",
-			"ZIP archive containing one PNG for each frame. File names will start with the prefix below.": "ملف ZIP فيه صورة PNG لكل فريم. أسماء الملفات هتبدأ بالبادئة اللى تحت.",
+			"Spritesheet file export:": "ملف الشريط:",
+			"Spritesheet data-uri export:": "الشريط كـdata-uri:",
+			"Open the spritesheet as a data-uri": "افتح كـdata-uri",
+			"PixiJS Movie export:": "فيلم PixiJS:",
+			"Inline spritesheet as data-uri": "الشريط مضمّن",
+			"Spritesheet with JSON metadata": "الشريط مع JSON",
+			"Selected frame export:": "الفريم المحدد:",
+			"Single frame as a PNG file": "كملف PNG",
+			"ZIP archive containing one PNG for each frame. File names will start with the prefix below.": "ملف ZIP فيه PNG لكل فريم، بأسماء تبدأ بالبادئة.",
 			"Prefix": "بادئة",
 			"Split by layers": "تقسيم حسب الطبقات",
 			"Index by layer names": "ترقيم بأسماء الطبقات",
-			"Download ZIP": "تنزيل ZIP"
+			"Download ZIP": "تنزيل ZIP",
+			"Export your animation as an animated GIF.": "حوّل رسمتك لـGIF متحرك.",
+			"x": "×"
 		};
 		var ATTRS = [
 			"title",
@@ -14745,7 +14747,11 @@ zlib.js 2012 - imaya [ https://github.com/imaya/zlib.js ] The MIT License
 			var m = raw.match(/^(\s*)([\s\S]*?)(\s*)$/);
 			if (!m) return;
 			var v = lookup(m[2]);
-			if (v !== null) node.nodeValue = m[1] + v + m[3];
+			if (v !== null) {
+				node.nodeValue = m[1] + v + m[3];
+				var p = node.parentElement;
+				if (p && /[\u0600-\u06FF]/.test(v) && !p.hasAttribute("dir")) p.setAttribute("dir", "auto");
+			}
 		}
 		function trHtmlFragment(html) {
 			if (html.indexOf("<") === -1) return null;
@@ -14828,6 +14834,50 @@ zlib.js 2012 - imaya [ https://github.com/imaya/zlib.js ] The MIT License
 				if (cur === "New Piskel" && pc.setPiskelName) pc.setPiskelName(MAP["New Piskel"] || cur);
 			} catch (e) {}
 		}
+		(function touchBridge() {
+			if (!("ontouchstart" in window)) return;
+			var active = false;
+			function insideCanvas(x, y) {
+				var el = document.elementFromPoint(x, y);
+				return !!(el && el.closest && el.closest("#drawing-canvas-container"));
+			}
+			function fire(type, t, target) {
+				var el = target || document.elementFromPoint(t.clientX, t.clientY) || document.body;
+				var ev = new MouseEvent(type, {
+					bubbles: true,
+					cancelable: true,
+					view: window,
+					clientX: t.clientX,
+					clientY: t.clientY,
+					screenX: t.screenX || t.clientX,
+					screenY: t.screenY || t.clientY,
+					button: 0,
+					buttons: type === "mouseup" ? 0 : 1
+				});
+				el.dispatchEvent(ev);
+			}
+			document.addEventListener("touchstart", function(e) {
+				var t = e.touches[0];
+				if (!t || !insideCanvas(t.clientX, t.clientY)) return;
+				e.preventDefault();
+				active = true;
+				fire("mousedown", t);
+			}, { passive: false });
+			document.addEventListener("touchmove", function(e) {
+				if (!active) return;
+				var t = e.touches[0];
+				if (!t) return;
+				e.preventDefault();
+				fire("mousemove", t);
+			}, { passive: false });
+			document.addEventListener("touchend", function(e) {
+				if (!active) return;
+				active = false;
+				e.preventDefault();
+				var t = e.changedTouches && e.changedTouches[0];
+				if (t) fire("mouseup", t);
+			}, { passive: false });
+		})();
 		setTimeout(fixDefaultName, 1500);
 		setTimeout(fixDefaultName, 4e3);
 		if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
@@ -24941,11 +24991,18 @@ getTargetFrames(useAllLayers, useAllFrames) {
 		}
 	};
 	// src/js/controller/settings/exportimage/PngExportController.ts
-	var dimensionInfoPattern = "{{width}} x {{height}} px, {{frames}}<br/>{{columns}}, {{rows}}.";
+	var AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+	var arDigits = (value) => String(value).replace(/[0-9]/g, (d) => AR_DIGITS[Number(d)]);
+	var dimensionInfoPattern = "{{width}}×{{height}} بكسل<br/>{{frames}} · {{columns}} · {{rows}}";
 	var replace = Template.replace;
+	var AR_PLURALS = {
+		frame: ["فريم واحد", "فريمات"],
+		column: ["عمود واحد", "أعمدة"],
+		row: ["صف واحد", "صفوف"]
+	};
 	var pluralize = function(word, count) {
-		if (count === 1) return "1 " + word;
-		return count + " " + word + "s";
+		const forms = AR_PLURALS[word] || [word, word];
+		return count === 1 ? forms[0] : arDigits(count) + " " + forms[1];
 	};
 	var PngExportController = class extends AbstractSettingController {
 		constructor(piskelController, exportController) {
@@ -24999,8 +25056,8 @@ getTargetFrames(useAllLayers, useAllFrames) {
 			width = columns * width;
 			height = rows * height;
 			assertInitialized(this.dimensionInfo, "dimensionInfo").innerHTML = replace(dimensionInfoPattern, {
-				width,
-				height,
+				width: arDigits(width),
+				height: arDigits(height),
 				rows: pluralize("row", rows),
 				columns: pluralize("column", columns),
 				frames: pluralize("frame", frames)
@@ -25261,9 +25318,10 @@ getTargetFrames(useAllLayers, useAllFrames) {
 			}
 		}
 		updateScaleText_(scale) {
-			const scaleValue = scale.toFixed(1);
+			const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+			const scaleValue = scale.toFixed(1).replace(/[0-9]/g, (d) => AR_DIGITS[Number(d)]).replace(".", "٫");
 			const scaleText = Dom.getElement(".export-scale .scale-text");
-			scaleText.innerHTML = scaleValue + "x";
+			scaleText.innerHTML = scaleValue + "×";
 		}
 		onSizeInputChange_() {
 			const zoom = this.getExportZoom();
@@ -27578,7 +27636,6 @@ getTargetFrames(useAllLayers, useAllFrames) {
 			mb.createMacBuiltin("Piskel");
 			gui.Window.get().menu = mb;
 		}
-		if (!Environment.isIntegrationTest() && UserAgent.isUnsupported()) $.publish(Events.DIALOG_SHOW, { dialogId: "unsupported-browser" });
 		function render(delta) {
 			drawingController.render();
 			previewController.render(delta);
@@ -27599,4 +27656,4 @@ getTargetFrames(useAllLayers, useAllFrames) {
 })();
 
 //# sourceMappingURL=_app.js.map
-//# sourceMappingURL=piskel-packaged-2026-12-26-01-44.js.map
+//# sourceMappingURL=piskel-packaged-2026-12-26-01-52.js.map

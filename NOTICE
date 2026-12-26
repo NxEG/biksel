@@ -1,0 +1,25 @@
+بكسل (Biksel) — محرر بكسل آرت عربي
+====================================
+
+This product is an Arabic-localized rebuild of Piskel.
+
+Piskel
+  Copyright the Piskel authors
+  https://github.com/piskelapp/piskel
+  Licensed under the Apache License, Version 2.0 (see LICENSE).
+  Source revision used: 2c7bf4d8d7532fc6767b96331c4ee68796fdd81b
+
+Modifications by Biksel (2026):
+  - Arabic interface translation (262 keys) and RTL text direction.
+  - Layout kept left-to-right on purpose (drawing editor).
+  - Arabic-Indic digits in the interface and export metadata.
+  - Removed the user-agent support gate that blocked Safari/iOS.
+  - Added touch-to-mouse bridge for drawing on touch devices.
+  - Added privacy page, sitemap, robots.txt, web manifest and icon.
+  - Export file names sanitized to a Latin-safe name.
+
+Bundled third-party components (all under their own permissive licenses,
+see licenses.html for the full list):
+  jQuery (MIT) · spectrum (MIT) · gif.js (MIT) · jszip (MIT/GPLv3 dual)
+  canvas-toBlob (MIT) · bootstrap-tooltip (MIT) · libgif-js / supergif (MIT)
+  PixiJS (MIT) · Noun Project icons (CC BY 3.0)

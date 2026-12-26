@@ -4762,3 +4762,47 @@ html[dir="rtl"] .main-column { direction: ltr; }
   .column-wrapper { left: 66px; right: 46px; min-width: 640px; }
   .left-sticky-section.sticky-section { max-width: 66px; }
 }
+
+/* ── اتجاه النص جوه الحاويات النصية: plaintext بيحدد اتجاه كل فقرة من أول حرف قوى
+   فالجملة العربية اللى فيها كلمة لاتينية (PNG / data-uri) تترتب صح وما تتقلبش.
+   التخطيط (flex/المواضع) سايبه LTR زى ما هو. ── */
+html[dir="rtl"] .settings-section,
+html[dir="rtl"] .settings-section *,
+html[dir="rtl"] .tooltip-inner,
+html[dir="rtl"] .dialog,
+html[dir="rtl"] .dialog * { unicode-bidi: plaintext; }
+
+/* ── لوحة التصدير: الصفوف فى piskel بارتفاع ثابت ٤٠px ومخفيّة الأوفر، والنص العربى
+   أطول من الإنجليزى فبيطلع بره الصف ويتراكب على اللى بعده. نخلى الارتفاع تلقائى
+   والالتفاف مسموح، عشان مفيش تراكب نص فوق نص. ── */
+html[dir="rtl"] .settings-section-export .export-panel-row,
+html[dir="rtl"] .settings-section-export .export-panel-section,
+html[dir="rtl"] .settings-section-export .export-panel,
+html[dir="rtl"] .settings-section-export .tab-content {
+  height: auto !important;
+  min-height: 0;
+}
+html[dir="rtl"] .settings-section-export .export-panel-row {
+  min-height: 40px;
+  overflow: visible !important;
+  flex-wrap: wrap;
+  align-items: center;
+}
+html[dir="rtl"] .settings-section-export .export-info {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+/* ارتفاع السطر: خط عربى بمقاس أكبر من الإنجليزى، فالسطور كانت بتتراكب رأسياً */
+html[dir="rtl"] .settings-section-export .export-info,
+html[dir="rtl"] .settings-section-export .settings-description {
+  line-height: 1.75 !important;
+}
+/* لوحة التصدير بقت أطول من الإنجليزى، والحاوية .drawer-content مخفيّة الأوفر
+   فكان آخر اللوحة بيتقطع — نخليها تتسحب رأسياً */
+html[dir="rtl"] .drawer-content { overflow-y: auto !important; }
+
+/* موبايل: مساحة الرسم تتسحب أفقيًا (مفيش تصغير قسرى للكانفس لأنه بيصفّر عرضه) */
+@media (max-width: 900px) {
+  html[dir="rtl"] .main-wrapper { -webkit-overflow-scrolling: touch; }
+  html[dir="rtl"] .drawing-canvas-container { touch-action: none; }
+}
