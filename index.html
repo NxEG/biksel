@@ -1590,9 +1590,9 @@
     /**
      * This file is compiled to JavaScript and inlined into index.html via
      * @@include('piskel-boot.ts'). During build, the html-include vite plugin
-     * replaces -2026-12-26-01-52 with the build timestamp (e.g. '-2026-04-05-12-19').
+     * replaces -2026-12-26-02-00 with the build timestamp (e.g. '-2026-04-05-12-19').
      */
-    const version = "-2026-12-26-01-52";
+    const version = "-2026-12-26-02-00";
     if (!window.piskelReadyCallbacks) {
         window.piskelReadyCallbacks = [];
     }
@@ -1641,5 +1641,10 @@
   <!-- the comment above indicates the end of the markup reused by the editor integrated in piskelapp.com -->
   <!-- do not delete, do not move :) -->
 
+  <!-- صفحات القارئ مربوطة من الجذر: الخصوصية والتراخيص -->
+  <nav id="biksel-legal" aria-label="صفحات التطبيق">
+    <a href="privacy.html">الخصوصية</a>
+    <a href="licenses.html">التراخيص</a>
+  </nav>
 </body>
 </html>

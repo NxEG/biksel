@@ -4806,3 +4806,24 @@ html[dir="rtl"] .drawer-content { overflow-y: auto !important; }
   html[dir="rtl"] .main-wrapper { -webkit-overflow-scrolling: touch; }
   html[dir="rtl"] .drawing-canvas-container { touch-action: none; }
 }
+
+/* روابط صفحات القارئ (الخصوصية/التراخيص) — فى الفراغ أسفل عمود الأدوات */
+html[dir="rtl"] #biksel-legal {
+  position: fixed;
+  bottom: 6px;
+  left: 6px;
+  z-index: 1200;
+  display: flex;
+  gap: 8px;
+  font-size: 11px;
+  line-height: 1;
+}
+html[dir="rtl"] #biksel-legal a {
+  color: #ffcc00;
+  text-decoration: none;
+  background: rgba(13, 13, 13, 0.85);
+  border: 1px solid #333;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+html[dir="rtl"] #biksel-legal a:hover { background: #222; }
