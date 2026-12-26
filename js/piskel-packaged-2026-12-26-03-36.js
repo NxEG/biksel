@@ -27910,4 +27910,4 @@ getTargetFrames(useAllLayers, useAllFrames) {
 })();
 
 //# sourceMappingURL=_app.js.map
-//# sourceMappingURL=piskel-packaged-2026-12-26-03-17.js.map
+//# sourceMappingURL=piskel-packaged-2026-12-26-03-36.js.map
